@@ -1,0 +1,235 @@
+:root {
+  --color-dark-teal: #16697a;
+  --color-medium-teal: #489fb5;
+  --color-light-teal: #82c0cc;
+  --color-cream: #ede7e3;
+  --color-orange: #ffa62b;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  /* Memberikan latar belakang gradasi yang lembut */
+  background: linear-gradient(135deg, var(--color-cream) 0%, #d8e3e5 100%);
+  color: var(--color-dark-teal);
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 45px;
+  border-radius: 20px;
+  /* Bayangan yang lebih besar dan halus untuk efek melayang (floating) */
+  box-shadow: 0 20px 40px rgba(22, 105, 122, 0.12);
+  /* Garis aksen di bagian atas kartu */
+  border-top: 6px solid var(--color-medium-teal);
+  width: 100%;
+  max-width: 750px;
+}
+
+h2 {
+  text-align: center;
+  color: var(--color-dark-teal);
+  margin-top: 0;
+  margin-bottom: 35px;
+  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 15px;
+  display: block;
+  color: var(--color-dark-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 15px;
+  padding: 15px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  color: var(--color-dark-teal);
+  background-color: #f0f4f5;
+  outline: none;
+  /* Transisi mulus saat kotak diklik */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--color-medium-teal);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(72, 159, 181, 0.2);
+}
+
+.input-row {
+  display: flex;
+  gap: 15px;
+}
+.input-row > div {
+  flex: 1;
+}
+
+.matrix-3x3,
+.rotor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* Mempertebal huruf pada input matriks dan rotor agar terlihat seperti kode sungguhan */
+.matrix-3x3 input {
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.rotor-item {
+  display: flex;
+  flex-direction: column;
+}
+.rotor-item input {
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+button {
+  flex: 1;
+  /* Gradasi warna pada tombol */
+  background: linear-gradient(
+    135deg,
+    var(--color-medium-teal),
+    var(--color-dark-teal)
+  );
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(22, 105, 122, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Efek saat tombol di-hover (didekati mouse) */
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(22, 105, 122, 0.4);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.decrypt {
+  background: linear-gradient(135deg, var(--color-orange), #e67e22);
+  box-shadow: 0 4px 15px rgba(255, 166, 43, 0.3);
+}
+
+button.decrypt:hover {
+  box-shadow: 0 8px 25px rgba(255, 166, 43, 0.4);
+}
+
+.action-btn {
+  background-color: var(--color-light-teal);
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  margin-right: 8px;
+  margin-bottom: 15px;
+  display: inline-block;
+  flex: none;
+  width: auto;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(130, 192, 204, 0.4);
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+.action-btn:hover {
+  background-color: var(--color-medium-teal);
+  transform: translateY(-2px);
+}
+.action-btn.btn-red {
+  background-color: #e74c3c;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
+}
+.action-btn.btn-red:hover {
+  background-color: #c0392b;
+}
+
+.key-group {
+  display: none;
+}
+
+/* Menambahkan animasi kemunculan kotak menu algoritma */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.active {
+  display: block;
+  animation: slideDownFade 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+/* Menambahkan posisi dan desain untuk watermark nama di pojok kanan bawah */
+.watermark {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(22, 105, 122, 0.15);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-dark-teal);
+  border-left: 4px solid var(--color-orange); /* Garis aksen oranye */
+  z-index: 1000;
+  text-align: right;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+/* Efek saat nama disorot mouse */
+.watermark:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(22, 105, 122, 0.25);
+}
